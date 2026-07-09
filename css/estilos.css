@@ -1,0 +1,252 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Segoe UI, Arial, sans-serif;
+}
+
+body {
+  background: #0f172a;
+  color: white;
+}
+
+.app {
+  width: 95%;
+  max-width: 1300px;
+  margin: auto;
+  padding: 25px;
+}
+
+header {
+  margin-bottom: 25px;
+}
+
+header h1 {
+  color: #38bdf8;
+  font-size: 38px;
+}
+
+header p {
+  color: #94a3b8;
+}
+
+.controles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+input, select, button {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+
+input, select {
+  background: #1e293b;
+  color: white;
+}
+
+.resumen, .resumen-dia {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.resumen div, .resumen-dia div {
+  background: #1e293b;
+  padding: 18px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.resumen span, .resumen-dia span {
+  color: #94a3b8;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.resumen strong, .resumen-dia strong {
+  font-size: 24px;
+}
+
+#tituloMes {
+  margin-bottom: 15px;
+}
+
+.dias-semana, .calendario {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+
+.dias-semana span {
+  text-align: center;
+  color: #94a3b8;
+  font-weight: bold;
+}
+
+.dia, .vacio {
+  min-height: 110px;
+  border-radius: 14px;
+}
+
+.dia {
+  background: #1e293b;
+  padding: 12px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: .25s;
+}
+
+.dia:hover {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+}
+
+.numero {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.detalle-dia {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.positivo {
+  color: #22c55e;
+  font-weight: bold;
+}
+
+.negativo {
+  color: #ef4444;
+  font-weight: bold;
+}
+
+.neutro {
+  color: #94a3b8;
+}
+
+.pendiente {
+  color: #facc15;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal.activo {
+  display: flex;
+}
+
+.modal-contenido {
+  width: 100%;
+  max-width: 850px;
+  max-height: 90vh;
+  overflow: auto;
+  background: #111827;
+  border-radius: 18px;
+  padding: 25px;
+  position: relative;
+}
+
+.cerrar {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #ef4444;
+  color: white;
+  font-size: 25px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.resumen-dia {
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 20px;
+}
+
+.btn-azul {
+  width: 100%;
+  background: #0ea5e9;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.btn-verde {
+  background: #22c55e;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.formulario {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.oculto {
+  display: none;
+}
+
+.apuesta {
+  background: #1e293b;
+  padding: 18px;
+  border-radius: 14px;
+  margin-bottom: 15px;
+  border-left: 5px solid #38bdf8;
+}
+
+.apuesta h3 {
+  margin-bottom: 10px;
+}
+
+.apuesta p {
+  color: #cbd5e1;
+  margin: 5px 0;
+}
+
+.acciones {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.acciones button {
+  flex: 1;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.editar {
+  background: #f59e0b;
+}
+
+.eliminar {
+  background: #dc2626;
+}
+
+@media(max-width: 800px) {
+  .controles, .resumen, .resumen-dia {
+    grid-template-columns: 1fr;
+  }
+
+  .dias-semana, .calendario {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>BetManager</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <main class="app">
+    <header>
+      <h1>BetManager</h1>
+      <p>Gestor mensual de apuestas</p>
+    </header>
+
+    <section class="controles">
+      <select id="mes"></select>
+      <input type="number" id="anio">
+      <input type="number" id="bankroll" placeholder="Bankroll inicial S/">
+    </section>
+
+    <section class="resumen">
+      <div><span>Balance</span><strong id="balance">S/ 0.00</strong></div>
+      <div><span>Ganancia</span><strong id="gananciaMes">S/ 0.00</strong></div>
+      <div><span>Apostado</span><strong id="totalApostado">S/ 0.00</strong></div>
+      <div><span>ROI</span><strong id="roi">0%</strong></div>
+    </section>
+
+    <h2 id="tituloMes"></h2>
+
+    <div class="dias-semana">
+      <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+    </div>
+
+    <section id="calendario" class="calendario"></section>
+  </main>
+
+  <div id="modal" class="modal">
+    <div class="modal-contenido">
+      <button id="cerrarModal" class="cerrar">×</button>
+      <h2 id="tituloDia"></h2>
+
+      <div class="resumen-dia">
+        <div><span>Ganancia del día</span><strong id="gananciaDia">S/ 0.00</strong></div>
+        <div><span>Apuestas</span><strong id="cantidadDia">0</strong></div>
+      </div>
+
+      <button id="btnMostrarForm" class="btn-azul">+ Nueva apuesta</button>
+
+      <form id="formulario" class="formulario oculto">
+        <input type="hidden" id="editando">
+
+        <input type="text" id="evento" placeholder="Evento">
+        <select id="casa">
+          <option value="">Casa de apuesta</option>
+          <option>Betano</option>
+          <option>Bet365</option>
+          <option>Inkabet</option>
+          <option>1XBET</option>
+          <option>DoradoBet</option>
+          <option>Stake</option>
+          <option>Otros</option>
+        </select>
+
+        <input
+    type="number"
+    id="apostado"
+    placeholder="Monto apostado"
+    step="0.01"
+    min="0">
+        <input
+    type="number"
+    id="cuota"
+    placeholder="Cuota"
+    step="0.01"
+    min="1">
+
+        <select id="estado">
+          <option>Pendiente</option>
+          <option>Ganada</option>
+          <option>Perdida</option>
+          <option>Cash Out</option>
+        </select>
+
+        <input
+    type="number"
+    id="cobrado"
+    placeholder="Cobrado"
+    step="0.01"
+    min="0">
+        <input type="text" id="observacion" placeholder="Observación opcional">
+
+        <button class="btn-verde">Guardar apuesta</button>
+      </form>
+
+      <div id="listaApuestas"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
